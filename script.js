@@ -29,7 +29,7 @@ formMov.addEventListener('submit', (evento)=> { // CHAMA O BOTAO PARA ADICIONAR 
 
     movimentacoes.push(movimentacao);
     salvarMov();
-    carregarMov()
+    carregarMov();
 });
 
 function salvarMov(){
@@ -48,8 +48,8 @@ function carregarMov(){
 
     console.log(movimentacoes);
     mostrarMov();
+    verificar();
 };
-
 
 function mostrarMov(){
     listaMov.innerHTML = ' ';
@@ -57,13 +57,13 @@ function mostrarMov(){
     divDespesa.innerHTML = ' ';
     divSaldo.innerHTML = ' ';
 
-    const soma = receitaConv('receita') - receitaConv('despesa');
+    const soma = valorConv('receita') - valorConv('despesa');
 
     divSaldo.innerHTML = ` ${soma.toLocaleString('pt-br', {style:'currency',currency:'BRL'}).replace("-", "")} `;
 
-    divReceita.innerHTML = `+ ${receitaConv('receita').toLocaleString('pt-br', {style:'currency',currency:'BRL'})} `;
+    divReceita.innerHTML = `+ ${valorConv('receita').toLocaleString('pt-br', {style:'currency',currency:'BRL'})} `;
 
-    divDespesa.innerHTML = `- ${receitaConv('despesa').toLocaleString('pt-br', {style:'currency',currency:'BRL'})} `;
+    divDespesa.innerHTML = `- ${valorConv('despesa').toLocaleString('pt-br', {style:'currency',currency:'BRL'})} `;
     
     movimentacoes.forEach(mov => {
 
@@ -127,7 +127,7 @@ function verMais(idDiv){
     };
 };
 
-function receitaConv(nome){
+function valorConv(nome){
 
     const arrayLimpo = movimentacoes.filter(mov => mov.tipo == nome);
 
@@ -143,6 +143,21 @@ function receitaConv(nome){
         return acc + Number(valorLimpo);
     }, 0);
     return total;
+};
+
+function verificar(){
+    const soma = valorConv('receita') - valorConv('despesa');
+
+    if(soma < 0){
+        console.log('[ERROR]');        
+        window.alert('[ERROR] valor insuficiente!');
+
+        const itemError = movimentacoes.at(-1).id;
+        excluirMov(itemError);
+
+    }else if(soma >= 0){
+        console.log('Status, tudo ok.');
+    };
 };
 
 carregarMov();
