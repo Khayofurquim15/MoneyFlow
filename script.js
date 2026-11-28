@@ -12,7 +12,7 @@ formMov.addEventListener('submit', (evento)=> { // CHAMA O BOTAO PARA ADICIONAR 
 
     const nomeMov = document.getElementById('nomeMov');
     const valorMov = document.getElementById('valorMov');
-    const categMov = document.querySelector('div[name=""]');
+    const categMov = document.querySelector('select[name="categoria"]');
     const tipoMov = document.querySelector('input[name="tipos"]:checked');
 
     const movimentacao = {
@@ -20,7 +20,7 @@ formMov.addEventListener('submit', (evento)=> { // CHAMA O BOTAO PARA ADICIONAR 
         nome: String(nomeMov.value),
         valor: Number(valorMov.value).toLocaleString('pt-br', {style:'currency',currency:'BRL'}),
         tipo: String(tipoMov.value),
-        categoria: categMov,
+        categoria: String(categMov.value),
         data: new Date().toLocaleDateString("pt-BR")
     };
 
