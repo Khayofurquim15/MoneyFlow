@@ -4,7 +4,7 @@ const divSaldo = document.getElementById('saldoTotal');
 const divReceita = document.getElementById('receitaTotal');
 const divDespesa = document.getElementById('despeTotal');
 
-let movimentacoes = [];
+let movimentacoes = []; // ARRAY PRINCIPAL DAS MOVIMENTAÇÕES //
 
 formMov.addEventListener('submit', (evento)=> { // CHAMA O BOTAO PARA ADICIONAR A MOVIMENTAÇÃO //
 
@@ -15,13 +15,13 @@ formMov.addEventListener('submit', (evento)=> { // CHAMA O BOTAO PARA ADICIONAR 
     const categMov = document.querySelector('select[name="categoria"]');
     const tipoMov = document.querySelector('input[name="tipos"]:checked');
 
-    const movimentacao = {
+    const movimentacao = { // OBJETO COM AS INFORMAÇÕES //
         id: Date.now(),
         nome: String(nomeMov.value),
-        valor: Number(valorMov.value).toLocaleString('pt-br', {style:'currency',currency:'BRL'}),
+        valor: Number(valorMov.value).toLocaleString('pt-br', {style:'currency',currency:'BRL'}), // CONVERTE O VALOR PARA REAL //
         tipo: String(tipoMov.value),
         categoria: String(categMov.value),
-        data: new Date().toLocaleDateString("pt-BR")
+        data: new Date().toLocaleDateString("pt-BR") // PEGA A DATA ATUAL //
     };
 
     nomeMov.value = '';
@@ -32,12 +32,12 @@ formMov.addEventListener('submit', (evento)=> { // CHAMA O BOTAO PARA ADICIONAR 
     carregarMov();
 });
 
-function salvarMov(){
+function salvarMov(){ // SALVA AS MOVIMENTAÇÕES EM LOCALSTORE //
     localStorage.setItem('movimentacoes', JSON.stringify(movimentacoes));
     console.log('Movimentação salva com sucesso...');
 };
 
-function carregarMov(){
+function carregarMov(){ // CARREGA TUDO //
     const movSalvo = localStorage.getItem('movimentacoes');
 
     if(movSalvo){
@@ -51,7 +51,7 @@ function carregarMov(){
     verificar();
 };
 
-function mostrarMov(){
+function mostrarMov(){ // MOSTRA TODAS AS INFORMAÇOES NA TELA //
     listaMov.innerHTML = ' ';
     divReceita.innerHTML = ' ';
     divDespesa.innerHTML = ' ';
@@ -65,9 +65,9 @@ function mostrarMov(){
 
     divDespesa.innerHTML = `- ${valorConv('despesa').toLocaleString('pt-br', {style:'currency',currency:'BRL'})} `;
     
-    movimentacoes.forEach(mov => {
+    movimentacoes.forEach(mov => { // CRIA CADA ELEMENTO DA LISTA //
 
-        if(mov.tipo == 'receita'){
+        if(mov.tipo == 'receita'){ // APENAS RECEITAS //
             listaMov.innerHTML += `
                     <li onclick="maisInfo()" >
                         <div class="bloco-lista" >
@@ -81,11 +81,12 @@ function mostrarMov(){
 
                         <div class="bloco-saibaMais" id="${mov.id}" >
                             <button onclick="excluirMov(${mov.id})" >Excluir</button>
+                            <button>Em breve</button>
                         </div>
                     </li>
             `;
 
-        }else if(mov.tipo == 'despesa'){
+        }else if(mov.tipo == 'despesa'){ // APENAS DESPESAS //
             listaMov.innerHTML += `
                     <li onclick="maisInfo()">
                         <div class="bloco-lista" >
@@ -99,6 +100,7 @@ function mostrarMov(){
 
                         <div class="bloco-saibaMais" id="${mov.id}" >
                             <button onclick="excluirMov(${mov.id})" >Excluir</button>
+                            <button>Em breve</button>
                         </div>
                     </li>            
             `;
@@ -109,14 +111,14 @@ function mostrarMov(){
     });
 };
 
-function excluirMov(idMov){
+function excluirMov(idMov){ // REMOVE A MOVIMENTAÇÃO //
     movimentacoes = movimentacoes.filter(mov => mov.id !== idMov);
     salvarMov();
     carregarMov();
     console.log('Movimentação excluida com sucesso...');
 };
 
-function verMais(idDiv){
+function verMais(idDiv){ // BOTAO PARA VER MAIS INFORMAÇÕES //
     const divMais = document.getElementById(idDiv);
 
     if(divMais.style.display == 'flex'){
@@ -127,14 +129,14 @@ function verMais(idDiv){
     };
 };
 
-function valorConv(nome){
+function valorConv(nome){ // FAZ O SALDO TOTAL //
 
     const arrayLimpo = movimentacoes.filter(mov => mov.tipo == nome);
 
     const total = arrayLimpo.reduce((acc, move)=> {
 
         const valorForm = move.valor;
-        const valorLimpo = valorForm
+        const valorLimpo = valorForm // CONVERTE O VALOR DE REAL PARA VALOR NUMERICO //
         .replace("R$", "")
         .replace(/\s/g, "")
         .replace(/\./g, "")
@@ -145,7 +147,7 @@ function valorConv(nome){
     return total;
 };
 
-function verificar(){
+function verificar(){ // VERIFICA SE A DESPESA É MAIOR QUE O SALDO //
     const soma = valorConv('receita') - valorConv('despesa');
 
     if(soma < 0){
@@ -153,11 +155,11 @@ function verificar(){
         window.alert('[ERROR] valor insuficiente!');
 
         const itemError = movimentacoes.at(-1).id;
-        excluirMov(itemError);
+        excluirMov(itemError); // REMOVE A DESPESA INCORRETA //
 
     }else if(soma >= 0){
         console.log('Status, tudo ok.');
     };
 };
 
-carregarMov();
+carregarMov(); // CARREGA TUDO //

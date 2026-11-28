@@ -156,10 +156,12 @@ section.movimentos h2{
     padding: 10px;
     display: none;
     margin-top: 10px;
+    justify-content: space-evenly;
+    gap: 10px;
 }
 .bloco-saibaMais > button{
     padding: 10px;
-    width: 200px;
+    width: 80%;
     font-size: 1em;
     font-weight: bold;
     border-radius: 10px;

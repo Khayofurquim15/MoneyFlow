@@ -2,7 +2,7 @@
 
 main{
     grid-template-columns: auto 1fr 700px auto;
-    column-gap: 20px;
+    column-gap: 40px;
 }
 
 section.info{
