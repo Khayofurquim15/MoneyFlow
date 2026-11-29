@@ -3,6 +3,7 @@ const listaMov = document.getElementById('listaMov');
 const divSaldo = document.getElementById('saldoTotal');
 const divReceita = document.getElementById('receitaTotal');
 const divDespesa = document.getElementById('despeTotal');
+const selCat = document.querySelector('select[name="selCategoria"]');
 
 let movimentacoes = []; // ARRAY PRINCIPAL DAS MOVIMENTAÇÕES //
 
@@ -57,15 +58,27 @@ function mostrarMov(){ // MOSTRA TODAS AS INFORMAÇOES NA TELA //
     divDespesa.innerHTML = ' ';
     divSaldo.innerHTML = ' ';
 
-    const soma = valorConv('receita') - valorConv('despesa');
+    const soma = valorConv('receita') - valorConv('despesa'); // FAS A CONTA TOTAL //
 
     divSaldo.innerHTML = ` ${soma.toLocaleString('pt-br', {style:'currency',currency:'BRL'}).replace("-", "")} `;
 
     divReceita.innerHTML = `+ ${valorConv('receita').toLocaleString('pt-br', {style:'currency',currency:'BRL'})} `;
 
     divDespesa.innerHTML = `- ${valorConv('despesa').toLocaleString('pt-br', {style:'currency',currency:'BRL'})} `;
-    
-    movimentacoes.forEach(mov => { // CRIA CADA ELEMENTO DA LISTA //
+
+    const categoria = String(selCat.value);
+    let arrayFiltrado = movimentacoes.filter( move => move.categoria == categoria); // FILTRA AS CATEGORIAS//
+
+    if( categoria  == 'todos'){ // DEIXA TODOS OS TIPOS //
+        arrayFiltrado = movimentacoes
+
+    }else if(categoria == 'receita' || categoria == 'despesa'){ // FILTRA DESPESA OU RECEITA //
+        arrayFiltrado = movimentacoes.filter( move => move.tipo == categoria);
+    }else{
+
+    };
+
+    arrayFiltrado.forEach(mov => { // CRIA CADA ELEMENTO DA LISTA //
 
         if(mov.tipo == 'receita'){ // APENAS RECEITAS //
             listaMov.innerHTML += `
@@ -181,5 +194,9 @@ function verificar(){ // VERIFICA SE A DESPESA É MAIOR QUE O SALDO //
         console.log('Status, tudo ok.');
     };
 };
+
+selCat.addEventListener('mouseleave', ()=>{ // ATUALIZA A LISTA A CADA CATEGORIA MODIFICADA //
+    mostrarMov()
+});
 
 carregarMov(); // CARREGA TUDO //

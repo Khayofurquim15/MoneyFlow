@@ -53,7 +53,24 @@
 
             <section class="movimentos">
 
-                <h2>Suas Movimentações <i class="fa-solid fa-truck-fast"></i> </h2> 
+                <div class="bloco">
+
+                    <h2>Suas Movimentações <i class="fa-solid fa-truck-fast"></i> </h2>
+
+                    <select name="selCategoria" id="selCat">
+                            <option value="todos">Todos</option>
+                            <option value="outro" >Outro</option>
+                            <option value="alimento" >Alimento</option>
+                            <option value="energia" >Energia</option>
+                            <option value="agua">Água</option>
+                            <option value="salario" >Salario</option>
+                            <option value="extra" >Extra</option>
+                            <option value="despesa">Despesa</option>
+                            <option value="receita">Receita</option>
+                    </select>   
+
+                </div>
+                
                 <ul id="listaMov" >
                     <p>Nenhuma Movimentação...</p>
                 </ul>
@@ -83,6 +100,7 @@
                             <option value="outro" >Outro</option>
                             <option value="alimento" >Alimento</option>
                             <option value="energia" >Energia</option>
+                            <option value="agua">Água</option>
                             <option value="salario" >Salario</option>
                             <option value="extra" >Extra</option>
                         </select>

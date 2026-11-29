@@ -119,6 +119,19 @@ section.movimentos{
     grid-column: 2 / 3;
     min-height: 300px;
 }
+section.movimentos > .bloco{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+section.movimentos select{
+    border-radius: 5px;
+    padding: 10px;
+    margin-bottom: 15px;
+    font-size: 1em;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.11);
+}
 section.movimentos h2{
     font-family: var(--font-sub);
     font-size: 1.3em;
