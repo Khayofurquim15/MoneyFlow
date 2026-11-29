@@ -28,9 +28,9 @@ main{
     height: 100%;
 
     display: grid;    
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto 90vw auto;
     grid-template-rows: 1fr;
-    column-gap: 10px;
+    column-gap: 20px;
 }
 header{
     display: flex;
@@ -228,7 +228,7 @@ section.criar-movimento{
 button#btnCriarMov{
     padding: 20px;
     border: none;
-    width: 400px;
+    width: 90%;
     margin-top: 10px;
     background-color: var(--cor-principal);
     color: white;
