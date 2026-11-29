@@ -209,6 +209,7 @@ div.bloco-lista > button{
     font-size: 2em;
     font-weight: bold;
     border-radius: 5px;
+    padding: 2px;
 }
 #listaMov .indicador-ruim{ background-color: rgb(219, 48, 48); }
 #listaMov .indicador-bom{ background-color: #168f5e; }
@@ -293,6 +294,7 @@ section.criar-movimento h2{
     margin-top: 10px;
     flex-flow: row nowrap;
     justify-content: space-around;
+    align-items: center;
     padding: 10px;
     border-left: 20px solid var(--cor-clara);
     border-right: 20px solid var(--cor-clara);
@@ -304,7 +306,7 @@ section.criar-movimento h2{
 #formMov div#categorias select{
     padding: 5px;
     border-radius: 5px;
-    box-shadow: 0 0 6px rgba(0, 0, 0, 0.24);
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.123);
 }
 #formMov div#tipo {
     display: flex;
