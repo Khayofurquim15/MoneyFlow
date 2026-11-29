@@ -70,13 +70,23 @@ function mostrarMov(){ // MOSTRA TODAS AS INFORMAÇOES NA TELA //
         if(mov.tipo == 'receita'){ // APENAS RECEITAS //
             listaMov.innerHTML += `
                     <li onclick="maisInfo()" >
+
                         <div class="bloco-lista" >
-                            <div class="bloco" >
-                                <div class="indicador-bom" ><i class="fa-solid fa-circle-up"></i> </div> <p>${mov.nome}</p> 
-                            </div> 
-                            <p> ${mov.data} </p>
+
+                            <div class="container" >
+
+                                <div class="indicador-bom" ><i class="fa-solid fa-circle-up"></i> </div> 
+
+                                <div class="bloco" >
+                                    <p>${mov.nome}</p> 
+                                    <p> ${mov.data} </p> 
+                                </div> 
+
+                            </div>
+
                             <p>+ ${mov.valor}</p>
                             <button onclick="verMais(${mov.id})" ><i class="fa-solid fa-bars"></i></button>
+
                         </div>
 
                         <div class="bloco-saibaMais" id="${mov.id}" >
@@ -89,13 +99,23 @@ function mostrarMov(){ // MOSTRA TODAS AS INFORMAÇOES NA TELA //
         }else if(mov.tipo == 'despesa'){ // APENAS DESPESAS //
             listaMov.innerHTML += `
                     <li onclick="maisInfo()">
+
                         <div class="bloco-lista" >
-                            <div class="bloco" >
-                                <div class="indicador-ruim" ><i class="fa-solid fa-circle-down"></i> </div> <p> ${mov.nome} </p> 
-                            </div> 
-                            <p> ${mov.data} </p>
+
+                            <div class="container" >
+
+                                <div class="indicador-ruim" ><i class="fa-solid fa-circle-down"></i></div>
+
+                                <div class="bloco" >
+                                    <p> ${mov.nome} </p> 
+                                    <p> ${mov.data} </p>
+                                </div>
+                            
+                            </div>    
+                            
                             <p>- ${mov.valor} </p>
                             <button onclick="verMais(${mov.id})" ><i class="fa-solid fa-bars"></i></button>
+
                         </div>
 
                         <div class="bloco-saibaMais" id="${mov.id}" >

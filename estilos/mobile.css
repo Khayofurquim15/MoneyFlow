@@ -190,27 +190,28 @@ div.bloco-lista > button{
     font-size: 1em;
     cursor: pointer;
 }
-
+#listaMov div.container{
+    display: flex;
+    gap: 12px;
+}
 #listaMov div.bloco{
     display: flex;
-    flex-flow: row nowrap;
-    gap: 10px;
-    align-items: center;
+    flex-flow: column nowrap;
+    align-items: flex-start;
 }
-#listaMov div.bloco > .indicador-bom{
-    background-color: #168f5e;
+#listaMov div.bloco > p{
+    font-size: 1em ;
+    font-weight: bold;
+}
+#listaMov .indicador-bom,
+#listaMov .indicador-ruim{
     color: white;
-    font-size: 1.4em;
+    font-size: 2em;
     font-weight: bold;
     border-radius: 5px;
 }
-#listaMov div.bloco > .indicador-ruim{
-    background-color: rgb(219, 48, 48);
-    color: white;
-    font-size: 1.4em;
-    font-weight: bold;
-    border-radius: 5px;
-}
+#listaMov .indicador-ruim{ background-color: rgb(219, 48, 48); }
+#listaMov .indicador-bom{ background-color: #168f5e; }
 
 section.criar-movimento{
     background-color: var(--cor-escura);
@@ -237,7 +238,7 @@ button#btnCriarMov{
     font-weight: bold;
     transition: background-color 0.5s, transform 0.5s ;
     margin-bottom: 20px;
-    box-shadow: 0 0 6px rgba(0, 0, 0, 0.623);
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.411);
 }
 button#btnCriarMov:hover{
     background-color: #279267;
@@ -329,7 +330,7 @@ div#tipo > .bloco-despesa{
 }
 footer{
     background-color: var(--cor-principal);
-    padding: 20px;
+    padding: 10px;
     box-shadow: 2px 0 6px rgba(0, 0, 0, 0.521);
 }
 

@@ -22,7 +22,7 @@ section.criar-movimento{
     margin-bottom: 0;
 }
 menu{
-    padding-left: 20px;
+    padding-right: 40px;
     justify-content: flex-start;
     gap: 20px;
 }
@@ -33,4 +33,14 @@ menu{
 #listaMov{
     width: 90%;
     margin: auto;
+}
+
+#listaMov div.bloco{
+    flex-flow: row nowrap;
+    align-items: center;
+    justify-content: space-evenly;    
+    gap: 20px;
+}
+#listaMov div.bloco > p{
+    font-size: 1.2em;    
 }
